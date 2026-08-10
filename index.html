@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Galería Fotográfica Accesible</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #image {
+            width: 80%;
+            max-width: 700px;
+            height: 350px;
+            margin: 0 auto 30px;
+            background-color: white;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            padding: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        .preview {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .preview:focus {
+            border-color: #000;
+            outline: 3px solid #555;
+        }
+
+        figcaption {
+            margin-top: 5px;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function upDate(element) {
+            console.log("Mouse/focus event activated");
+
+            document.getElementById("image").innerHTML =
+                element.alt;
+
+            document.getElementById("image").style.backgroundImage =
+                "url('" + element.src + "')";
+
+            document.getElementById("image").style.backgroundSize =
+                "cover";
+
+            document.getElementById("image").style.backgroundPosition =
+                "center";
+
+            document.getElementById("image").style.color = "white";
+        }
+
+        function unDo() {
+            console.log("Mouse left / focus lost");
+
+            document.getElementById("image").innerHTML =
+                "Pasa el mouse o usa TAB sobre una fotografía";
+
+            document.getElementById("image").style.backgroundImage =
+                "none";
+
+            document.getElementById("image").style.backgroundColor =
+                "white";
+
+            document.getElementById("image").style.color =
+                "black";
+        }
+
+        function addTabFocus() {
+            console.log("addTabFocus function activated");
+
+            var images = document.querySelectorAll(".preview");
+
+            for (var i = 0; i < images.length; i++) {
+                images[i].setAttribute("tabindex", "0");
+            }
+        }
+    </script>
+</head>
+
+<body onload="addTabFocus()">
+
+    <h1>Mi Galería Fotográfica Accesible</h1>
+
+    <h2>Galería de fotografías</h2>
+
+    <div id="image">
+        Pasa el mouse o usa TAB sobre una fotografía
+    </div>
+
+    <div class="gallery">
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1500534623283-312aade485b7"
+                alt="Paisaje de montaña al atardecer" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Montaña al atardecer</figcaption>
+        </figure>
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                alt="Playa con arena y océano azul" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Playa y océano</figcaption>
+        </figure>
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+                alt="Bosque verde con árboles altos" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Bosque verde</figcaption>
+        </figure>
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                alt="Paisaje de lago rodeado de montañas" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Lago y montañas</figcaption>
+        </figure>
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+                alt="Casa junto a un lago y montañas" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Casa junto al lago</figcaption>
+        </figure>
+
+        <figure>
+            <img class="preview" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e"
+                alt="Paisaje natural con montañas y vegetación" onmouseover="upDate(this)" onmouseleave="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <figcaption>Paisaje natural</figcaption>
+        </figure>
+
+    </div>
+
+</body>
+
+</html>
